@@ -1,25 +1,29 @@
 package com.example.catsgram.model;
 
-import java.time.LocalDate;
-import java.util.Objects;
-
 public class User {
-    private String email;
+    private String id;
+
+    private String username;
+
     private String nickname;
-    private LocalDate birthday;
 
-    public User(String email, String nickname, LocalDate birthday) {
-        this.email = email;
-        this.nickname = nickname;
-        this.birthday = birthday;
+    public User() {
     }
 
-    public String getEmail() {
-        return email;
+    public String getId() {
+        return id;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public String getNickname() {
@@ -29,28 +33,4 @@ public class User {
     public void setNickname(String nickname) {
         this.nickname = nickname;
     }
-
-    public LocalDate getBirthday() {
-        return birthday;
-    }
-
-    public void setBirthday(LocalDate birthday) {
-        this.birthday = birthday;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        User user = (User) o;
-        return Objects.equals(email, user.email);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(email);
-    }
-
-
 }
-
