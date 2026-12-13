@@ -1,16 +1,18 @@
 package com.example.catsgram.controller;
 
+import com.example.catsgram.exception.IncorrectParameterException;
+import com.example.catsgram.exception.InvalidEmailException;
+import com.example.catsgram.exception.PostNotFoundException;
 import com.example.catsgram.model.Post;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
+import com.example.catsgram.model.Sorts;
+import lombok.ToString;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 public class PostController {
@@ -22,12 +24,19 @@ public class PostController {
     }
 
     @GetMapping("/posts")
-    public List<Post> findAll(){
-        return postService.findAll();
+    public List<Post> findAll(@RequestParam(defaultValue = "10") int size,
+                              @RequestParam(defaultValue = "DESC") String sort,
+                              @RequestParam(defaultValue = "0") int page){
+                return postService.findAll(size, sort, page);
     }
 
-    @PostMapping(value = "/post")
+    @PostMapping("/post")
     public Post create(@RequestBody Post post){
         return postService.create(post);
+    }
+
+    @GetMapping("(/post/{postId}")
+    public Post findById(@PathVariable int postId) {
+        return postService.findById(postId);
     }
 }
