@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,25 +19,13 @@ import java.util.Optional;
 public class PostController {
     private final  PostService postService;
 
-    @Autowired
-    public PostController(PostService postService){
+    public PostController(PostService postService) {
         this.postService = postService;
     }
 
     @GetMapping("/posts")
-    public List<Post> findAll(@RequestParam(defaultValue = "10") int size,
-                              @RequestParam(defaultValue = "DESC") String sort,
-                              @RequestParam(defaultValue = "0") int page){
-                return postService.findAll(size, sort, page);
+    public Collection<Post> findAll(@RequestParam String userId){
+                return postService.findPostByUser(userId);
     }
 
-    @PostMapping("/post")
-    public Post create(@RequestBody Post post){
-        return postService.create(post);
-    }
-
-    @GetMapping("(/post/{postId}")
-    public Post findById(@PathVariable int postId) {
-        return postService.findById(postId);
-    }
 }

@@ -29,15 +29,19 @@ public class UserDaoImpl implements UserDao {
         );
 
        if(userRows.next()){
-           log.info("Найден пользователь: {} {}",
+           User user = new User(
                    userRows.getString("id"),
-                   userRows.getString("login"));
-           // будет заполнение данных пользователя
-           User user = new User();
-           user.setId(id);
+                   userRows.getString("username"),
+                   userRows.getString("nickname"));
+
+           log.info("Найден пользователь: {} {}",
+                   user.getId(),
+                   user.getNickname());
+
            return Optional.of(user);
        }
         else {
+            log.info("Пользователь с идентификатором {} не найден", id);
             return Optional.empty();
        }
     }
