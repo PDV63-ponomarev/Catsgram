@@ -25,7 +25,7 @@ public class PostController {
 
     @GetMapping("/posts")
     public Collection<Post> findAll(@RequestParam String userId){
-                return postService.findPostByUser(userId);
+                return postService.findPostsByUser(userId);
     }
 
 }

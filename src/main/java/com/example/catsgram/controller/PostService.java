@@ -28,7 +28,7 @@ public class PostService {
         this.userService = userService;
     }
 
-    public Collection<Post> findPostByUser (String userId){
+    public Collection<Post> findPostsByUser(String userId){
         User user = userService.findUserById(userId)
                 .orElseThrow(() -> new UserNotFoundException("Пользователь с идентификатором не найден"));
 
