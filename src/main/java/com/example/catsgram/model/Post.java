@@ -1,30 +1,39 @@
 package com.example.catsgram.model;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
+
+import org.springframework.boot.webmvc.autoconfigure.WebMvcProperties;
 
 import java.time.Instant;
+import java.time.LocalDate;
 
 public class Post {
 
     private Integer id;
-    private final String author; // автор
-    private Instant creationDate; //дата создания
+    private final User author; // автор
+    private LocalDate creationDate; //дата создания
     private String description; // описание
     private String photoUrl; // url фотографии
 
-    public Post(Integer id, String author, Instant creationDate, String description, String photoUrl){
-        this.id = id;
+    public Post(User author, LocalDate creationDate, String description, String photoUrl){
         this.author = author;
-        this.creationDate = creationDate != null ? creationDate : Instant.now();
+        this.creationDate = LocalDate.now();
         this.description = description;
         this.photoUrl = photoUrl;
     }
 
-    public Instant getCreationDate(){
+    public Post(Integer id, User author, String description, String photoUrl, LocalDate creationDate){
+        this.id = id;
+        this.author = author;
+        this.description = description;
+        this.photoUrl = photoUrl;
+        this.creationDate=creationDate;
+    }
+
+    public LocalDate getCreationDate(){
         return creationDate;
     }
 
-    public void setCreationDate(Instant creationDate) {
+    public void setCreationDate(LocalDate creationDate) {
         this.creationDate = creationDate;
     }
 
@@ -36,7 +45,7 @@ public class Post {
         this.id = id;
     }
 
-    public String getAuthor(){
+    public User getAuthor(){
         return author;
     }
 

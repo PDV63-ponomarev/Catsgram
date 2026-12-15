@@ -20,26 +20,5 @@ public class PostFeedController {
         this.objectMapper = objectMapper;
     }
 
-    @PostMapping("/friends")
-    public List<Post> getFriendsFeed(@RequestBody String rawBody) {
-        try {
-            PostService postService = new PostService();
 
-            // 1. Превращаем "строку с экранированным JSON" в Java-объект параметров
-            // ObjectMapper понимает, что это строка, содержащая JSON, и парсит её.
-            FeedRequestParams params = objectMapper.readValue(rawBody, FeedRequestParams.class);
-
-            // 2. Теперь  есть нормальные поля (params.getSort(), params.getFriends() и т.д.)
-//             List<Post> posts = postService.findAll(params.getFriends(), params.getSort(), params.getSize());
-
-           // Если нужно просто продемонстрировать работу ObjectMapper:
-//             return posts;
-
-            return List.of();
-
-
-        } catch (Exception e) {
-            throw new RuntimeException("Ошибка при чтении параметров", e);
-        }
-    }
 }

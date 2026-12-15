@@ -2,4 +2,4 @@
 Социальная сеть для котиков и кошечек
 
 Запустить приложение - CatsgrammApplication
-Страница браузера - http://localhost:8080/home
+Адрес  - http://localhost:8080/

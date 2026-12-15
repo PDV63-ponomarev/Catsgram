@@ -46,3 +46,25 @@ VALUES ('puss_in_boots', 'pussy-jusi', 'someurl.com', '2025-12-14 09:15:00'),
 
 -- DELETE FROM public.cat_post;
 -- SELECT * FROM  public.cat_post;
+
+
+-- самостоятельная работа
+create table cat_follow (
+    id_follow_1 varchar(64) not null,
+    id_follow_2 varchar(64) not null,
+    created_at  timestamp not null default now(),
+
+    constraint pk_cat_follow primary key (id_follow_1, id_follow_2),
+    constraint fk_cat_follow_follower
+        foreign key (id_follow_1) references cat_user (id) on delete cascade,
+    constraint fk_cat_follow_followee
+        foreign key (id_follow_2) references cat_user (id) on delete cascade,
+    constraint chk_cat_follow_not_self
+        check (id_follow_1 <> id_follow_2)
+);
+
+-- индекс под запрос "на кого подписан пользователь"
+create index idx_cat_follow_follower on cat_follow (id_follow_1);
+
+-- индекс под запрос "кто подписан на пользователя"
+create index idx_cat_follow_followee on cat_follow (id_follow_2)
